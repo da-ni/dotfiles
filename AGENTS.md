@@ -15,17 +15,15 @@ configuration that is genuinely personal or machine-specific.
 - `bash/.bashrc`: minimal Bash entry point that loads Omarchy defaults
 - `hypr/.config/hypr/bindings.lua`: personal application keybindings
 - `hypr/.config/hypr/input.lua`: keyboard layouts, touchpad and gestures
-- `hypr/.config/hypr/looknfeel.lua`: window rules (1Password overlay)
-- `hypr/.config/hypr/monitors.lua`: monitor scale
 - `hypr/.config/hypr/autostart.lua`: starts the scheduled night-light service
 - `hypr/.config/hypr/hyprsunset.conf`: personal night-light schedule
 - `starship/.config/starship.toml`: prompt (hostname over SSH)
 - `omarchy/.config/omarchy/extensions/omarchy-menu.jsonc`: menu tweaks; omaforge manages its marked block
-- `applications/.local/share/`: personal launchers, web apps and their icons
 - `scripts/.local/bin/omarchy-work-vpn`: unprivileged VPN controller
 - `work-vpn-shell/`: Quattro shell plugin source
 - `system/`: explicitly installed files (VPN helper, sudoers rule, udev, modules, sysctl)
 - `packages.txt`: packages installed on top of Omarchy
+- `apps.txt`: names of web apps and AppImages to recreate by hand (not stowed)
 - `ssh/` (git-ignored, machine-private): `~/.ssh/config`; the repository is public
 
 Stow manages every package except `work-vpn-shell` (copied by `bootstrap.sh` because

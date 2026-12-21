@@ -1,0 +1,16 @@
+# Apps on onyx that a fresh Omarchy doesn't ship. Packages are in packages.txt.
+# Recreate a web app with: omarchy webapp install "<Name>" <URL> <icon-url>
+
+# Web apps
+Atrium      https://quartz.tailc1be0d.ts.net/
+Oryx        https://configure.zsa.io/
+typ.ing     https://typ.ing/
+Syncthing   http://localhost:8384
+Tailscale   https://login.tailscale.com/admin/machines
+Figma       https://figma.com/
+Fizzy       https://app.fizzy.do/
+GitHub      https://github.com/
+
+# AppImages
+MuseScore Studio
+T3 Code

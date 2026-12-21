@@ -9,22 +9,21 @@ Omarchy owns the desktop defaults. This repository keeps only personal overrides
 | Package | Target |
 |---|---|
 | `bash` | `~/.bashrc` (Omarchy's rc plus personal aliases and exports) |
-| `hypr` | `~/.config/hypr/{bindings,input,looknfeel,monitors,autostart}.lua`, `hyprsunset.conf` |
+| `hypr` | `~/.config/hypr/{bindings,input,autostart}.lua`, `hyprsunset.conf` |
 | `starship` | `~/.config/starship.toml` (shows the hostname over SSH) |
 | `omarchy` | `~/.config/omarchy/extensions/omarchy-menu.jsonc` (menu tweaks; omaforge writes its own block) |
-| `applications` | Launchers and web apps (Atrium, Netflix, Oryx, typ.ing, Syncthing, Tailscale, MuseScore) and their icons |
 | `scripts` | `~/.local/bin/omarchy-work-vpn` |
 | `work-vpn-shell` | `~/.config/omarchy/plugins/dn.work-vpn` (copied, not stowed) |
 | `ssh` *(git-ignored)* | `~/.ssh/config`. Machine-private, because this repository is public. It's stowed only when the folder exists |
 
-The Omarchy shell and bar layout (`shell.json`), the terminals, themes and the stock `hyprland.lua` stay package-managed.
+The Omarchy shell and bar layout (`shell.json`), monitors, look and feel, terminals, themes and the stock `hyprland.lua` stay machine-local. `apps.txt` lists the web apps and AppImages to set up again by hand.
 
 ## Usage
 
 ```bash
 ./bootstrap.sh --install   # back up conflicting targets, then stow everything
 ./bootstrap.sh --apply     # restow after editing
-./bootstrap.sh --doctor    # check links, Hyprland, Work VPN and launchers
+./bootstrap.sh --doctor    # check links, Hyprland and the Work VPN
 ./bootstrap.sh --dry-run | --check | --uninstall
 ```
 
@@ -52,7 +51,7 @@ After Hyprland changes: `hyprctl reload && hyprctl configerrors`.
 
 4. Work VPN: restore `~/.config/work-vpn/config` and the keyring password (or run `omarchy-work-vpn setup`). Put the widget on the bar with `omarchy plugin enable dn.work-vpn --section right --before omarchy.network`.
 5. Run `./bootstrap.sh --doctor`.
-6. Other tools: `mise use -g node@26`, `nix profile install nixpkgs#serpl`.
+6. Recreate the web apps and AppImages in `apps.txt`. Other tools: `mise use -g node@26`, `nix profile install nixpkgs#serpl`.
 
 ## Work VPN
 

@@ -4,7 +4,7 @@ set -euo pipefail
 MODE="apply"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 DOTFILES_DIR="$SCRIPT_DIR"
-PACKAGES=(bash hypr applications scripts starship omarchy)
+PACKAGES=(bash hypr scripts starship omarchy)
 # Machine-private packages: git-ignored because this repository is public.
 # Stowed only when present (copy them in from the old machine).
 LOCAL_PACKAGES=(ssh)
@@ -23,11 +23,10 @@ Usage: bootstrap.sh [--dry-run|--apply|--install|--check|--doctor|--uninstall]
 
 Stows the Quattro-compatible personal configuration:
   ~/.bashrc
-  ~/.config/hypr/{bindings,input,autostart,looknfeel,monitors}.lua
+  ~/.config/hypr/{bindings,input,autostart}.lua
   ~/.config/hypr/hyprsunset.conf
   ~/.config/starship.toml
   ~/.config/omarchy/extensions/omarchy-menu.jsonc
-  ~/.local/share/applications/*.desktop (personal launchers and web apps)
   ~/.config/omarchy/plugins/dn.work-vpn (copied)
   ~/.local/bin/*
   ~/.ssh/config (only if the git-ignored ssh/ package is present)
@@ -78,9 +77,6 @@ ensure_dirs() {
     "$HOME/.config/hypr" \
     "$HOME/.config/omarchy/plugins" \
     "$HOME/.config/omarchy/extensions" \
-    "$HOME/.local/share/applications/icons/256x256/apps" \
-    "$HOME/.local/share/icons/hicolor/64x64/apps" \
-    "$HOME/.local/share/icons/hicolor/256x256/apps" \
     "$HOME/.local/bin"
   [[ -d "$DOTFILES_DIR/ssh" ]] && mkdir -p -m 700 "$HOME/.ssh"
   return 0
@@ -284,27 +280,6 @@ doctor_work_vpn_system() {
   fi
 }
 
-doctor_desktop_entry() {
-  local desktop_file="$DOTFILES_DIR/applications/.local/share/applications/Netflix.desktop"
-  local icon_file="$HOME/.local/share/icons/hicolor/64x64/apps/netflix.png"
-
-  if command -v desktop-file-validate >/dev/null 2>&1; then
-    if desktop-file-validate "$desktop_file" >/dev/null 2>&1; then
-      doctor_pass "Netflix desktop entry validates"
-    else
-      doctor_fail "Netflix desktop entry is invalid"
-    fi
-  else
-    doctor_warn "desktop-file-validate is unavailable"
-  fi
-
-  if [[ -s $icon_file ]]; then
-    doctor_pass "Netflix launcher icon is installed"
-  else
-    doctor_fail "Netflix launcher icon is missing"
-  fi
-}
-
 doctor_hyprland() {
   local errors
   if ! command -v hyprctl >/dev/null 2>&1; then
@@ -346,9 +321,6 @@ run_doctor() {
 
   printf '\nWork VPN\n'
   doctor_work_vpn_system
-
-  printf '\nApplications\n'
-  doctor_desktop_entry
 
   printf '\nSummary: %d passed, %d warnings, %d failed\n' \
     "$DOCTOR_PASSES" "$DOCTOR_WARNINGS" "$DOCTOR_FAILURES"
