@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=MuseScore Studio
+Comment=Create, play, and print sheet music
+Exec=env QT_SCALE_FACTOR=1.6 /home/dn/Applications/MuseScore-Studio.AppImage %U
+Icon=application-x-musescore3
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+StartupNotify=true
+StartupWMClass=mscore4portable
