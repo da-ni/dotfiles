@@ -15,6 +15,25 @@ caller_uid="${SUDO_UID:-${PKEXEC_UID:-}}"
 runtime_dir="/run/user/$caller_uid"
 pid_file="$runtime_dir/work-vpn-openconnect.pid"
 
+disable_tunnel_dns_over_tls() {
+  local interface="${1:-tun0}"
+  local attempt
+
+  # OpenConnect backgrounds before systemd-resolved has necessarily finished
+  # registering the tunnel. TU Wien's VPN DNS servers do not accept DNS-over-TLS,
+  # so wait for the VPN DNS configuration before applying the per-link setting.
+  for attempt in {1..50}; do
+    if /usr/bin/resolvectl status "$interface" 2>/dev/null | /usr/bin/grep -q 'DNS Servers:' &&
+       /usr/bin/resolvectl dnsovertls "$interface" no 2>/dev/null; then
+      return 0
+    fi
+    sleep 0.1
+  done
+
+  echo "Could not disable DNS-over-TLS on $interface." >&2
+  return 1
+}
+
 connect_vpn() {
   [[ $# -eq 5 ]] || { echo "Invalid connect arguments." >&2; exit 2; }
   local protocol="$1" authgroup="$2" useragent="$3" username="$4" server="$5"
@@ -42,7 +61,7 @@ connect_vpn() {
   cmd+=(--user "$username" "$server")
 
   "${cmd[@]}"
-  /usr/bin/resolvectl dnsovertls tun0 no || true
+  disable_tunnel_dns_over_tls tun0
 }
 
 disconnect_vpn() {
