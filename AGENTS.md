@@ -13,27 +13,31 @@ configuration that is genuinely personal or machine-specific.
 ## Managed Sources
 
 - `bash/.bashrc`: minimal Bash entry point that loads Omarchy defaults
-- `herdr/config.patch`: personal pane styling layered onto Omarchy's current Herdr config
 - `hypr/.config/hypr/bindings.lua`: personal application keybindings
-- `hypr/.config/hypr/input.lua`: personal input settings
+- `hypr/.config/hypr/input.lua`: keyboard layouts, touchpad and gestures
+- `hypr/.config/hypr/looknfeel.lua`: window rules (1Password overlay)
+- `hypr/.config/hypr/monitors.lua`: monitor scale
 - `hypr/.config/hypr/autostart.lua`: starts the scheduled night-light service
 - `hypr/.config/hypr/hyprsunset.conf`: personal night-light schedule
-- `applications/.local/share/`: searchable Netflix launcher and icon
+- `starship/.config/starship.toml`: prompt (hostname over SSH)
+- `omarchy/.config/omarchy/extensions/omarchy-menu.jsonc`: menu tweaks; omaforge manages its marked block
+- `applications/.local/share/`: personal launchers, web apps and their icons
 - `scripts/.local/bin/omarchy-work-vpn`: unprivileged VPN controller
 - `work-vpn-shell/`: Quattro shell plugin source
-- `system/`: explicitly installed privileged VPN helper and sudoers rule
+- `system/`: explicitly installed files (VPN helper, sudoers rule, udev, modules, sysctl)
+- `packages.txt`: packages installed on top of Omarchy
+- `ssh/` (git-ignored, machine-private): `~/.ssh/config`; the repository is public
 
-The Bash, Hyprland, applications, and scripts packages are managed with GNU Stow. The Herdr
-configuration is generated from Omarchy's current default plus the tracked patch. The VPN
-plugin is copied by `bootstrap.sh` because Quattro plugin discovery does not
-support the Stow directory-folding layout. Files under `system/` are not
-installed automatically.
+Stow manages every package except `work-vpn-shell` (copied by `bootstrap.sh` because
+Quattro plugin discovery does not support Stow's directory folding) and `system/`
+(installed by hand, see `README.md`). `bootstrap.sh` pre-creates target directories
+so Stow never folds a directory other programs write into.
 
 ## Working Rules
 
 - Edit repository sources, then run `./bootstrap.sh --apply`.
 - Do not edit generated targets in `$HOME` directly.
-- Keep machine-private VPN configuration and credentials out of Git.
+- Keep machine-private VPN configuration, credentials, SSH hosts and personal data out of Git: this repository is public.
 - Do not add overrides for behavior that current Omarchy already provides.
 - Preserve unrelated local changes and avoid destructive Git operations.
 

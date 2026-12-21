@@ -1,0 +1,58 @@
+# Packages on top of a fresh Omarchy install (repo + AUR):
+#   yay -S --needed $(sed 's/#.*//' packages.txt)
+
+# Apps
+1password
+1password-cli
+brave-bin
+ghostty
+helix
+signal-desktop
+spotify
+typora
+obs-studio
+kdenlive
+xournalpp
+moonlight-qt
+steam
+umu-launcher
+
+# Sync, network, VPN, dotfiles
+syncthing
+tailscale
+openconnect
+stow
+
+# Agents and development
+claude-code
+opencode
+openai-codex
+antigravity-cli
+muse-code
+github-cli
+bun
+rust
+clang
+gleam
+erlang
+rebar3
+zellij
+yazi
+hunk
+lazydocker
+nix
+
+# AUR
+ai-usagebar-bin
+omaforge
+
+# Fonts
+inter-font
+ttf-ia-writer
+ttf-outfit
+noto-fonts-cjk
+
+# Hardware: Xbox controller over Bluetooth, ROCm compute on the Radeon
+xpadneo-dkms
+rocm-hip-runtime
+rocm-ml-libraries

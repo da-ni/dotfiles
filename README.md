@@ -1,81 +1,68 @@
-# Omarchy Quattro Dotfiles
+# Omarchy Dotfiles
 
 Personal, update-friendly configuration for Omarchy 4 using GNU Stow.
 
-Omarchy owns the desktop defaults. This repository keeps only personal overrides and utilities.
+Omarchy owns the desktop defaults. This repository keeps only personal overrides, launchers and utilities.
 
 ## Managed configuration
 
-- `~/.bashrc`
-- `~/.config/herdr/config.toml`
-- `~/.config/hypr/bindings.lua`
-- `~/.config/hypr/input.lua`
-- `~/.config/hypr/autostart.lua`
-- `~/.config/hypr/hyprsunset.conf`
-- Netflix launcher and icon under `~/.local/share/{applications,icons}`
-- `~/.config/omarchy/plugins/dn.work-vpn`
-- `~/.local/bin/omarchy-work-vpn`
+| Package | Target |
+|---|---|
+| `bash` | `~/.bashrc` (Omarchy's rc plus personal aliases and exports) |
+| `hypr` | `~/.config/hypr/{bindings,input,looknfeel,monitors,autostart}.lua`, `hyprsunset.conf` |
+| `starship` | `~/.config/starship.toml` (shows the hostname over SSH) |
+| `omarchy` | `~/.config/omarchy/extensions/omarchy-menu.jsonc` (menu tweaks; omaforge writes its own block) |
+| `applications` | Launchers and web apps (Atrium, Netflix, Oryx, typ.ing, Syncthing, Tailscale, MuseScore) and their icons |
+| `scripts` | `~/.local/bin/omarchy-work-vpn` |
+| `work-vpn-shell` | `~/.config/omarchy/plugins/dn.work-vpn` (copied, not stowed) |
+| `ssh` *(git-ignored)* | `~/.ssh/config`. Machine-private, because this repository is public. It's stowed only when the folder exists |
 
-The Herdr configuration is generated from Omarchy's currently installed default plus
-`herdr/config.patch`, so new upstream bindings remain inherited. The Omarchy shell,
-bar layout, notifications, terminals, themes, and stock Hyprland entry point remain
-package-managed. Only the Work VPN plugin source is tracked.
-
-## Prerequisites
-
-Required:
-
-- Omarchy 4
-- GNU Stow
-- GNU patch
-
-Optional runtime dependencies:
-
-- `openconnect`, `secret-tool`, `zenity` for Work VPN
-- `voxtype` for the Menu-key dictation binding
-
-Work VPN also uses the tracked root helper and disconnect-only sudoers rule.
-They are installed explicitly because Stow does not manage system paths.
+The Omarchy shell and bar layout (`shell.json`), the terminals, themes and the stock `hyprland.lua` stay package-managed.
 
 ## Usage
 
 ```bash
-./bootstrap.sh --dry-run
-./bootstrap.sh --check
-./bootstrap.sh --doctor
-./bootstrap.sh --apply
+./bootstrap.sh --install   # back up conflicting targets, then stow everything
+./bootstrap.sh --apply     # restow after editing
+./bootstrap.sh --doctor    # check links, Hyprland, Work VPN and launchers
+./bootstrap.sh --dry-run | --check | --uninstall
 ```
 
-Modes:
+After Hyprland changes: `hyprctl reload && hyprctl configerrors`.
 
-- `--apply`: restow managed packages
-- `--dry-run`: preview changes
-- `--install`: back up conflicting targets, then apply
-- `--check`: detect Stow conflicts without changing files
-- `--doctor`: validate the live Stow links, Omarchy configuration, VPN integration, and Netflix launcher
-- `--uninstall`: remove managed symlinks
+## New machine
 
-After Hyprland changes, validate with:
+1. Install Omarchy, then the extra packages: `yay -S --needed $(sed 's/#.*//' packages.txt)`
+2. Clone this repository to `~/Repositories/dotfiles`. If you have one, copy in the private `ssh/` package, then run `./bootstrap.sh --install`.
+3. Install the system files (they aren't managed by Stow):
 
-```bash
-hyprctl reload
-hyprctl configerrors
-```
+   ```bash
+   sudo install -Dm755 system/usr/local/libexec/omarchy-work-vpn-privileged /usr/local/libexec/omarchy-work-vpn-privileged
+   sudo install -Dm440 system/etc/sudoers.d/omarchy-work-vpn /etc/sudoers.d/omarchy-work-vpn
+   for f in system/etc/{udev/rules.d,modules-load.d,modprobe.d,sysctl.d}/*; do sudo install -Dm644 "$f" "/${f#system/}"; done
+   ```
+
+   | File | Why |
+   |---|---|
+   | `udev/rules.d/62-shure-mv7plus.rules` | Lets the desktop session control the Shure MV7+ DSP |
+   | `modules-load.d/ntsync.conf` | Faster Wine/Proton synchronisation |
+   | `modules-load.d/xpadneo.conf` | Xbox controller over Bluetooth |
+   | `modprobe.d/hid_apple.conf` | F-keys first on Apple-layout keyboards |
+   | `sysctl.d/99-tcp-mtu-probing.conf` | TCP MTU probing |
+
+4. Work VPN: restore `~/.config/work-vpn/config` and the keyring password (or run `omarchy-work-vpn setup`). Put the widget on the bar with `omarchy plugin enable dn.work-vpn --section right --before omarchy.network`.
+5. Run `./bootstrap.sh --doctor`.
+6. Other tools: `mise use -g node@26`, `nix profile install nixpkgs#serpl`.
 
 ## Work VPN
 
-The launcher is installed as `~/.local/bin/omarchy-work-vpn` with a Quattro
-shell widget. Its configuration and keyring password
-intentionally stay outside this repository. The widget placement remains a
-machine-local Quattro setting rather than tracking `shell.json`.
-
-One-time setup, from the repository root:
+`~/.local/bin/omarchy-work-vpn` is the controller, and `dn.work-vpn` is its bar widget. Connecting goes through the graphical Polkit prompt. Disconnecting is the only privileged action that needs no password. The configuration (`~/.config/work-vpn/config`, mode 600) and the keyring password stay outside this repository.
 
 ```bash
-yay -S openconnect
-sudo install -Dm755 system/usr/local/libexec/omarchy-work-vpn-privileged /usr/local/libexec/omarchy-work-vpn-privileged
-sudo install -Dm440 system/etc/sudoers.d/omarchy-work-vpn /etc/sudoers.d/omarchy-work-vpn
 omarchy-work-vpn setup
 $EDITOR ~/.config/work-vpn/config
-omarchy plugin enable dn.work-vpn --section right --before omarchy.network
 ```
+
+## Dictation
+
+The Menu key toggles `omarchy-dictation`, which follows Omarchy's default backend (Superwhisper). Omarchy's hold-Right-Alt push-to-talk is unbound.
