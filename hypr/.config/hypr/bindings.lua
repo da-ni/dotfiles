@@ -17,8 +17,6 @@ o.bind("SUPER + SHIFT + M", "Music", [[omarchy-launch-or-focus-webapp "YouTube M
 hl.unbind("SUPER + SHIFT + RETURN")
 o.bind("SUPER + SHIFT + RETURN", "Quartz SSH", "ghostty -e ssh quartz")
 
-o.bind("SUPER + CTRL + ALT + RETURN", "Quartz Herdr", "ghostty -e herdr --remote quartz")
-
 -- Atrium replaces Omarchy's Calculator (omacalc) binding.
 hl.unbind("SUPER + SHIFT + Q")
 o.bind("SUPER + SHIFT + Q", "Atrium", [[omarchy-launch-webapp "https://quartz.tailc1be0d.ts.net/"]])
@@ -47,12 +45,6 @@ o.bind("Menu", "Toggle dictation", "omarchy-dictation toggle")
 -- No push-to-talk: Omarchy binds holding Right Alt to dictation. Unbinding
 -- removes both its press and release halves and gives Right Alt back to apps.
 hl.unbind("ALT + Alt_R")
-
--- Workspace modes (layouts + pinned apps); replaces Omarchy's weather toggle on W.
-hl.unbind("SUPER + CTRL + ALT + W")
-o.bind("SUPER + CTRL + ALT + W", "Start work mode", "~/.local/bin/workspace-profile-auto work")
-hl.unbind("SUPER + CTRL + ALT + P")
-o.bind("SUPER + CTRL + ALT + P", "Private mode", "~/.local/bin/workspace-profile-auto private")
 
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.
 -- Remove these lines to give the keys back to applications.
