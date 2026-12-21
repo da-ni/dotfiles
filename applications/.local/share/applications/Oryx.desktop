@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Oryx
+Comment=Oryx
+Exec=omarchy-launch-webapp "https://configure.zsa.io/"
+StartupWMClass=chrome-configure.zsa.io__-Default
+Terminal=false
+Type=Application
+Icon=/home/dn/.local/share/icons/hicolor/256x256/apps/oryx.png
+StartupNotify=true

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Atrium
+Comment=Atrium
+Exec=omarchy-launch-webapp https://quartz.tailc1be0d.ts.net/
+StartupWMClass=chrome-quartz.tailc1be0d.ts.net__-Default
+Terminal=false
+Type=Application
+Icon=/home/dn/.local/share/applications/icons/256x256/apps/quartz.png
+StartupNotify=true

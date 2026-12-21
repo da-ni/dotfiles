@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Name=typ.ing
+Comment=Typing trainer for your ZSA Voyager layout
+Exec=omarchy-launch-webapp "https://typ.ing/"
+StartupWMClass=chrome-typ.ing__-Default
+Terminal=false
+Type=Application
+Icon=/home/dn/.local/share/icons/hicolor/256x256/apps/typ-ing.png
+StartupNotify=true
+Keywords=typing;typ.ing;zsa;voyager;keyboard;trainer;
